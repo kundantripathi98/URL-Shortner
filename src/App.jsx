@@ -1,6 +1,6 @@
 const App = () => {
   return (
-    <div>
+    <div className="bg-amber-200 text-blue-400">
       hello
     </div>
   );
