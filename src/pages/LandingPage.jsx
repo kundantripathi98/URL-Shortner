@@ -1,7 +1,7 @@
 const LandingPage = () => {
   return (
     <div>
-      hell
+      landing
     </div>
   );
 };
