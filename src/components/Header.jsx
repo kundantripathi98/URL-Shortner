@@ -12,7 +12,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { LinkIcon, LogOut } from "lucide-react";
 
 const Header = () => {
-    const user = true;
+    const user = false;
     const navigate =  useNavigate();
 
   return (
@@ -23,7 +23,7 @@ const Header = () => {
 
       <div>
          {!user ? 
-            <Button onClick={() => navigate("/auth")}>Login</Button>
+            <Button onClick={() => navigate("/auth")} className="cursor-pointer">Login</Button>
             :(
                 <DropdownMenu>
                     <DropdownMenuTrigger className="rounded-full overflow-hidden cursor-pointer">
