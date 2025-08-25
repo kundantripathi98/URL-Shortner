@@ -7,18 +7,27 @@ import {
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 const LandingPage = () => {
-  const [longUrl, setLongURl] = useState(); 
+  const [longUrl, setLongURl] = useState();
+  const navigate = useNavigate(); 
+
+  const handleShorten = (e) => {
+      e.preventDefault();
+      if(longUrl){
+        navigate(`/auth?createNew=${longUrl}`);
+      }
+  }
   return (
     <div className="flex flex-col items-center">
       <h1 className="my-10 sm:my-15 text-3xl sm:text-6xl lg:text-7xl text-white text-center font-extrabold">
         The only URL shortner <br /> you'll ever need 👇 
       </h1>
 
-      <form className="sm:h-14 flex flex-col items-center sm:flex-row w-full md:w-2/4 gap-2">
+      <form className="sm:h-14 flex flex-col items-center sm:flex-row w-full md:w-2/4 gap-2" onSubmit={handleShorten}>
         <Input type="url" placeholder="Enter your looooong URL" className="h-full flex-1 py-4 px-4" onChange={(e) => setLongURl(e.target.value)} value={longUrl}/>
-        <Button className="h-full" type="submit" variant="destructive">Shorten!</Button>
+        <Button className="h-full cursor-pointer" type="submit" variant="destructive">Shorten!</Button>
       </form>
 
       <img src="./banner.jpeg" alt="banner photo" className="w-full my-11 md:px-11"/>
