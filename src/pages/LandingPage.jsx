@@ -30,9 +30,9 @@ const LandingPage = () => {
       </AccordionItem>
 
       <AccordionItem value="item-2">
-        <AccordionTrigger className="cursor-pointer">How does the Trimrr URL shortner works?</AccordionTrigger>
+        <AccordionTrigger className="cursor-pointer">Do I need an account to use the app?</AccordionTrigger>
         <AccordionContent>
-          When you enter a long URL, our system generates a shorter version of that URL. This shortened URL redirects to the original long URL when accessed.
+          Yes, Creating an account helps you to manage your URLs, view analytics, and customize your short URLs.
         </AccordionContent>
       </AccordionItem>
       </Accordion>
