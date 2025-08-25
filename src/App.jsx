@@ -1,4 +1,3 @@
-
 import { createBrowserRouter, RouterProvider } from "react-router"
 import AppLayout from "./layouts/AppLayout"
 import LandingPage from "./pages/LandingPage"
