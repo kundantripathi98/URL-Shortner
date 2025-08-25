@@ -6,8 +6,10 @@ import {
 } from "@/components/ui/accordion"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
+import { useState } from "react";
 
 const LandingPage = () => {
+  const [longUrl, setLongURl] = useState(); 
   return (
     <div className="flex flex-col items-center">
       <h1 className="my-10 sm:my-15 text-3xl sm:text-6xl lg:text-7xl text-white text-center font-extrabold">
@@ -15,7 +17,7 @@ const LandingPage = () => {
       </h1>
 
       <form className="sm:h-14 flex flex-col items-center sm:flex-row w-full md:w-2/4 gap-2">
-        <Input type="url" placeholder="Enter your looooong URL" className="h-full flex-1 py-4 px-4"/>
+        <Input type="url" placeholder="Enter your looooong URL" className="h-full flex-1 py-4 px-4" onChange={(e) => setLongURl(e.target.value)} value={longUrl}/>
         <Button className="h-full" type="submit" variant="destructive">Shorten!</Button>
       </form>
 
