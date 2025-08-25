@@ -1,8 +1,19 @@
+import { Outlet } from "react-router";
+import Header from "../components/Header";
+
 const AppLayout = () => {
   return (
-    <div>
-      hello
-    </div>
+    <main className="min-h-[100dvh] container  flex flex-col justify-between">
+      <Header/>
+
+      <div className="flex-1 px-[3%]">
+         <Outlet/>
+      </div>
+
+      <footer className="py-[3vh] w-full flex justify-center items-center bg-gray-800 text-white">
+        made with 💌 by Kundan Tripathi
+      </footer>
+    </main>
   );
 };
 
