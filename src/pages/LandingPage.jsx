@@ -21,29 +21,21 @@ const LandingPage = () => {
 
       <img src="./banner.jpeg" alt="banner photo" className="w-full my-11 md:px-11"/>
 
-      {/* <Accordion type="multiple" collapsible className="w-full md:px-11">
+      <Accordion type="multiple" collapsible className="w-full md:px-11">
       <AccordionItem value="item-1">
-        <AccordionTrigger>Is it accessible?</AccordionTrigger>
+        <AccordionTrigger className="cursor-pointer">How does the Trimrr URL shortner works?</AccordionTrigger>
         <AccordionContent>
-          Yes. It adheres to the WAI-ARIA design pattern.
+          When you enter a long URL, our system generates a shorter version of that URL. This shortened URL redirects to the original long URL when accessed.
         </AccordionContent>
       </AccordionItem>
 
       <AccordionItem value="item-2">
-        <AccordionTrigger>Is it accessible?</AccordionTrigger>
+        <AccordionTrigger className="cursor-pointer">How does the Trimrr URL shortner works?</AccordionTrigger>
         <AccordionContent>
-          Yes. It adheres to the WAI-ARIA design pattern.
+          When you enter a long URL, our system generates a shorter version of that URL. This shortened URL redirects to the original long URL when accessed.
         </AccordionContent>
       </AccordionItem>
-
-
-      <AccordionItem value="item-3">
-        <AccordionTrigger>Is it accessible?</AccordionTrigger>
-        <AccordionContent>
-          Yes. It adheres to the WAI-ARIA design pattern.
-        </AccordionContent>
-      </AccordionItem>
-      </Accordion> */}
+      </Accordion>
     </div>
   );
 };
