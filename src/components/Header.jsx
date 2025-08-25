@@ -26,7 +26,7 @@ const Header = () => {
             <Button onClick={() => navigate("/auth")}>Login</Button>
             :(
                 <DropdownMenu>
-                    <DropdownMenuTrigger className="rounded-full overflow-hidden">
+                    <DropdownMenuTrigger className="rounded-full overflow-hidden cursor-pointer">
                         <Avatar>
                             <AvatarImage src="https://github.com/shadcn.png" />
                             <AvatarFallback>KT</AvatarFallback>
