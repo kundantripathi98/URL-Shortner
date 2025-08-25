@@ -35,6 +35,13 @@ const LandingPage = () => {
           Yes, Creating an account helps you to manage your URLs, view analytics, and customize your short URLs.
         </AccordionContent>
       </AccordionItem>
+
+      <AccordionItem value="item-3">
+        <AccordionTrigger className="cursor-pointer">What analytics are available for my shortened URLs?</AccordionTrigger>
+        <AccordionContent>
+          You can view the number of clicks, geolocation data of the clicks and device types (mobile/desktop) for each of your shortened URLs.
+        </AccordionContent>
+      </AccordionItem>
       </Accordion>
     </div>
   );
