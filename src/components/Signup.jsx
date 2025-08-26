@@ -1,7 +1,7 @@
 const Signup = () => {
   return (
     <div>
-      signup
+      sig
     </div>
   );
 };
