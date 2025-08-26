@@ -23,7 +23,7 @@ const Header = () => {
 
       <div>
          {!user ? 
-            <Button onClick={() => navigate("/auth")} className="cursor-pointer">Login</Button>
+            <Button onClick={() => navigate("/auth")}>Login</Button>
             :(
                 <DropdownMenu>
                     <DropdownMenuTrigger className="rounded-full overflow-hidden cursor-pointer">
