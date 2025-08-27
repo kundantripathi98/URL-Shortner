@@ -18,6 +18,7 @@ import { useState } from "react"
 import { login } from "../database/apiAuth"
 
 import * as Yup from "yup";
+import useFetch from "../hooks/useFetch"
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -34,6 +35,9 @@ const Login = () => {
       [name] : value
     }))
   };
+
+
+  const {data, loading, error, fn} = useFetch(login, formData);
 
   const handleLogin = async () => {
     setErrors([]);
@@ -110,7 +114,7 @@ const Login = () => {
             
             <CardFooter className="flex-col gap-2">
                   <Button type="submit" className="w-full" onClick={handleLogin}>
-                    {false ? <BeatLoader size={10} color="#2326f2"/> : "Login"}
+                    {loading ? <BeatLoader size={10} color="#2326f2"/> : "Login"}
                   </Button>
                   {/* <Button variant="outline" className="w-full">
                     Login with Google
