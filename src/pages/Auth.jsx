@@ -6,13 +6,13 @@ import Signup from "../components/Signup";
 const Auth = () => {
  const [searchParams] = useSearchParams();
   return (
-    <div className="flex flex-col items-center gap-10 ">
+    <div className="flex flex-col items-center gap-10">
       <h1 className="text-5xl font-extrabold">
         {searchParams.get("createNew")? "Hold up! Let's login first.." : "Login / Signup"}
         
       </h1>
 
-      <Tabs defaultValue="login" className="w-[400px]">
+      <Tabs defaultValue="login" className="w-[400px] flex flex-col items-center">
         <TabsList className="w-full grid grid-cols-2">
           <TabsTrigger value="login">Login</TabsTrigger>
           <TabsTrigger value="signup">Signup</TabsTrigger>

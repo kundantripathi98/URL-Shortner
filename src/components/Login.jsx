@@ -13,17 +13,61 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
 import {BeatLoader} from "react-spinners"
+import Error from "./Error"
+import { useState } from "react"
+import { login } from "../database/apiAuth"
+
+import * as Yup from "yup";
 
 const Login = () => {
+  const [formData, setFormData] = useState({
+    email: "",
+    password: ""
+  });
+
+  const [errors, setErrors] = useState([]);
+
+  const handleChangeInput = (e) => {
+    const {name, value} = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name] : value
+    }))
+  };
+
+  const handleLogin = async () => {
+    setErrors([]);
+
+    try{
+      const schema = Yup.object().shape({
+        email: Yup.string().email("Invalid Email").required("Email is required"),
+        password: Yup.string().min(6, "Password must be at least of 6 characters").required("Password is required")
+      });
+
+      await schema.validate(formData, {abortEarly: false});
+    } catch (e) {
+        const newError = {};
+
+        e?.inner?.forEach(err => {
+          newError[err.path] = err.message
+        });
+
+        setErrors(newError);
+    }
+    login(formData);
+  };
+
+
   return (
     <div>
-          <Card className="w-full max-w-sm">
+          <Card className="w-[300px] sm:w-[400px] max-w-sm">
             <CardHeader>
               <CardTitle>Login to your account</CardTitle>
 
               <CardDescription>
                 If you already have one.
               </CardDescription>
+              <Error message="some error"/>
 
               <CardAction>
                 <Button variant="link">Sign Up</Button>
@@ -38,9 +82,12 @@ const Login = () => {
                         <Input
                           name="email"
                           type="email"
+                          value={formData.email}
                           placeholder="abc@example.com"
+                          onChange={handleChangeInput}
                           required
                         />
+                        {errors.email && <Error message={errors.email}/>}
                   </div>
 
                   <div className="grid gap-2">
@@ -53,19 +100,21 @@ const Login = () => {
                         Forgot your password?
                       </a>
                     </div>
-                    <Input name="password" type="password" placeholder="ABC@123" required />
+                    <Input name="password" type="password" placeholder="ABC@123" value={formData.password}
+                     onChange={handleChangeInput} required />
+                    {errors.password && <Error message={errors.password}/>}
                   </div>
                 </div>
               </form>
             </CardContent>
             
             <CardFooter className="flex-col gap-2">
-                  <Button type="submit" className="w-full">
+                  <Button type="submit" className="w-full" onClick={handleLogin}>
                     {false ? <BeatLoader size={10} color="#2326f2"/> : "Login"}
                   </Button>
-                  <Button variant="outline" className="w-full">
+                  {/* <Button variant="outline" className="w-full">
                     Login with Google
-                  </Button>
+                  </Button> */}
             </CardFooter>
           </Card>
     </div>

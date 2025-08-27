@@ -6,7 +6,7 @@ const AppLayout = () => {
     <main className="min-h-[100dvh] container  flex flex-col justify-between">
       <Header/>
 
-      <div className="px-[3%] items-center justify-center bg-yellow-20">
+      <div className="px-[3%] py-[8vh] items-center justify-center bg-yellow-20">
          <Outlet/>
       </div>
 

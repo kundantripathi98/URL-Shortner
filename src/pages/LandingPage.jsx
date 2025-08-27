@@ -27,7 +27,7 @@ const LandingPage = () => {
 
       <form className="sm:h-14 flex flex-col items-center sm:flex-row w-full md:w-2/4 gap-2" onSubmit={handleShorten}>
         <Input type="url" placeholder="Enter your looooong URL" className="h-full flex-1 py-4 px-4" onChange={(e) => setLongURl(e.target.value)} value={longUrl}/>
-        <Button className="h-full" type="submit" variant="destructive">Shorten!</Button>
+        <Button className="h-full" type="submit" variant="destructive">Shorten the link</Button>
       </form>
 
       <img src="./banner.jpeg" alt="banner photo" className="w-full my-11 md:px-11"/>
