@@ -14,7 +14,7 @@ import { Label } from "@/components/ui/label"
 
 import {BeatLoader} from "react-spinners"
 import Error from "./Error"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { login } from "../database/apiAuth"
 
 import * as Yup from "yup";
@@ -37,7 +37,13 @@ const Login = () => {
   };
 
 
-  const {data, loading, error, fn} = useFetch(login, formData);
+  const {data, loading, error, fn: fnLogin} = useFetch(login, formData);
+
+  useEffect(()=>{
+    console.log(data);
+    
+
+  }, [data, error])
 
   const handleLogin = async () => {
     setErrors([]);
@@ -49,6 +55,8 @@ const Login = () => {
       });
 
       await schema.validate(formData, {abortEarly: false});
+
+      await fnLogin();
     } catch (e) {
         const newError = {};
 
