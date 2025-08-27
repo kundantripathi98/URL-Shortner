@@ -79,7 +79,7 @@ const Login = () => {
               <CardDescription>
                 If you already have one.
               </CardDescription>
-              <Error message="some error"/>
+              <Error message={error}/>
 
               <CardAction>
                 <Button variant="link">Sign Up</Button>
