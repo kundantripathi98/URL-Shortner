@@ -32,7 +32,7 @@ const LandingPage = () => {
 
       <img src="./banner.jpeg" alt="banner photo" className="w-full my-11 md:px-11"/>
 
-      <Accordion type="multiple" collapsible className="w-full md:px-11">
+      <Accordion type="multiple" collapsible="true" className="w-full md:px-11">
       <AccordionItem value="item-1">
         <AccordionTrigger className="cursor-pointer">How does the Trimrr URL shortner works?</AccordionTrigger>
         <AccordionContent>
