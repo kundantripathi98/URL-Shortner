@@ -10,9 +10,10 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { LinkIcon, LogOut } from "lucide-react";
+import { useState } from "react";
 
 const Header = () => {
-    const user = false;
+    const [user, setUser] = useState(false);
     const navigate =  useNavigate();
 
   return (
