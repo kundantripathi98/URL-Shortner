@@ -12,8 +12,9 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { LinkIcon, LogOut } from "lucide-react";
 import { useState } from "react";
 
-const Header = ({user}) => {
+const Header = () => {
     const navigate =  useNavigate();
+    const user = false;
 
   return (
     <nav className="px-[3%] flex justify-between items-center py-[1.8%]">
@@ -28,7 +29,7 @@ const Header = ({user}) => {
                 <DropdownMenu>
                     <DropdownMenuTrigger className="rounded-full overflow-hidden cursor-pointer">
                         <Avatar className="w-[3.5vw] h-[3.5vw]">
-                            <AvatarImage src="https://github.com/shadcn.png" />
+                            <AvatarImage src="https://github.com/shadcn.pn" />
                             <AvatarFallback>KT</AvatarFallback>
                         </Avatar>
                     </DropdownMenuTrigger>

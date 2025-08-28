@@ -9,7 +9,7 @@ const AppLayout = () => {
       <Header user={user}/>
 
       <div className="px-[3%] py-[8vh] items-center justify-center bg-yellow-20">
-         <Outlet context={{setUser}}/>
+         <Outlet/>
       </div>
 
       <footer className="py-[3vh] w-full flex justify-center items-center bg-gray-800 text-white">

@@ -31,7 +31,7 @@ const Login = () => {
 
   const navigate = useNavigate();
   const [searchParam] = useSearchParams();
-  const {setUser} = useOutletContext();
+
   const longLink = searchParam.get("createNew");
 
   const handleChangeInput = (e) => {
@@ -56,7 +56,6 @@ const Login = () => {
 
   const handleLogin = async () => {
     setErrors([]);
-    setUser(false);
 
     try{
       const schema = Yup.object().shape({
@@ -67,7 +66,7 @@ const Login = () => {
       await schema.validate(formData, {abortEarly: false});
 
       await fnLogin();
-      setUser(true);
+
     } catch (e) {
         const newError = {};
 
