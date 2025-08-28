@@ -12,8 +12,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { LinkIcon, LogOut } from "lucide-react";
 import { useState } from "react";
 
-const Header = () => {
-    const [user, setUser] = useState(false);
+const Header = ({user}) => {
     const navigate =  useNavigate();
 
   return (
@@ -28,7 +27,7 @@ const Header = () => {
             :(
                 <DropdownMenu>
                     <DropdownMenuTrigger className="rounded-full overflow-hidden cursor-pointer">
-                        <Avatar>
+                        <Avatar className="w-[3.5vw] h-[3.5vw]">
                             <AvatarImage src="https://github.com/shadcn.png" />
                             <AvatarFallback>KT</AvatarFallback>
                         </Avatar>
