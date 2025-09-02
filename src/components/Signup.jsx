@@ -19,7 +19,7 @@ import { signUp } from "../database/apiAuth"
 
 import * as Yup from "yup";
 import useFetch from "../hooks/useFetch"
-import { useNavigate, useOutletContext, useSearchParams } from "react-router"
+import { useNavigate, useSearchParams } from "react-router"
 import { UrlState } from "../Context"
 
 const Signup = () => {
@@ -130,12 +130,6 @@ const Signup = () => {
                   <div className="grid gap-2">
                     <div className="flex items-center">
                       <Label htmlFor="password">Password</Label>
-                      {/* <a
-                        href="#"
-                        className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
-                      >
-                        Forgot your password?
-                      </a> */}
                     </div>
                     <Input name="password" type="password" placeholder="ABC@123" value={formData.password}
                      onChange={handleChangeInput} required />
@@ -143,7 +137,7 @@ const Signup = () => {
                   </div>
                   
                   <div className="grid gap-2">
-                    <Input name="profile_pic" type="file" accept="image/*" value={formData.password}
+                    <Input name="profile_pic" type="file" accept="image/*"  
                      onChange={handleChangeInput} required />
                     {errors.profile_pic && <Error message={errors.profile_pic}/>}
                   </div>
