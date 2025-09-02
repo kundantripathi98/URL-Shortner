@@ -92,10 +92,6 @@ const Login = () => {
                 If you already have one.
               </CardDescription>
               {error && <Error message={error.message}/>}
-
-              <CardAction>
-                <Button variant="link">Sign Up</Button>
-              </CardAction>
             </CardHeader>
             
             <CardContent className="space-y-2">

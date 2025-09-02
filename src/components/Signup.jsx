@@ -24,8 +24,10 @@ import { UrlState } from "../Context"
 
 const Signup = () => {
   const [formData, setFormData] = useState({
+    name: "",
     email: "",
-    password: ""
+    password: "",
+    profile_pic: null
   });
 
   const [errors, setErrors] = useState([]);
@@ -36,10 +38,10 @@ const Signup = () => {
   const longLink = searchParam.get("createNew");
 
   const handleChangeInput = (e) => {
-    const {name, value} = e.target;
+    const {name, value, files} = e.target;
     setFormData(prev => ({
       ...prev,
-      [name] : value
+      [name] : files ? files[0] : value,
     }))
   };
 
@@ -54,15 +56,17 @@ const Signup = () => {
       fetchUser();
     }
 
-  }, [data, error])
+  }, [error, loading])
 
   const handleSignUp = async () => {
     setErrors([]);
 
     try{
       const schema = Yup.object().shape({
+        name: Yup.string().required("Name is required"),
         email: Yup.string().email("Invalid Email").required("Email is required"),
-        password: Yup.string().min(6, "Password must be at least of 6 characters").required("Password is required")
+        password: Yup.string().min(6, "Password must be at least of 6 characters").required("Password is required"),
+        profile_pic: Yup.mixed().required("Profile picture is required"),
       });
 
       await schema.validate(formData, {abortEarly: false});
@@ -92,10 +96,6 @@ const Signup = () => {
                 Create a new account if you haven't already!!
               </CardDescription>
               {error && <Error message={error.message}/>}
-
-              <CardAction>
-                <Button variant="link">Sign Up</Button>
-              </CardAction>
             </CardHeader>
             
             <CardContent className="space-y-2">
