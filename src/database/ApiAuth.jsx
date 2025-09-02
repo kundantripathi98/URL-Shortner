@@ -42,7 +42,10 @@ export async function signUp({name, password, email, profile_pic}) {
         }
     });
 
-    if(error) throw new Error(error.message);
+    if (error) {
+  console.error("Signup failed:", error);
+  throw new Error(error.message);
+}
 
     return data;
 }
