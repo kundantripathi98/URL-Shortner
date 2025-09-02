@@ -5,6 +5,7 @@ import Dashboard from "./pages/Dashboard"
 import Link from "./pages/Link"
 import Auth from "./pages/Auth"
 import RedirectLink from "./pages/RedirectLink"
+import UrlProvider from "./Context"
 
 function App() {
 
@@ -36,7 +37,9 @@ function App() {
     }
   ])
   return (
-    <RouterProvider router={router}/>
+    <UrlProvider>
+       <RouterProvider router={router}/>
+    </UrlProvider>
   )
 }
 
