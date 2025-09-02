@@ -1,13 +1,12 @@
 import { createContext } from "react";
 
-const UrlContext = () => {
+const UrlContext = createContext();
 
-  const UrlContext = createContext();
-  return (
-    <div>
-      
-    </div>
-  );
+const UrlProvider = ({children}) => {
+
+  return <UrlContext.Provider>
+    {children}
+  </UrlContext.Provider>
 };
 
-export default Context;
+export default UrlProvider;
