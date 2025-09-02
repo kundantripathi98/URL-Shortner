@@ -20,6 +20,7 @@ import { login } from "../database/apiAuth"
 import * as Yup from "yup";
 import useFetch from "../hooks/useFetch"
 import { useNavigate, useOutletContext, useSearchParams } from "react-router"
+import { UrlState } from "../Context"
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -44,12 +45,13 @@ const Login = () => {
 
 
   const {data, loading, error, fn: fnLogin} = useFetch(login, formData);
+  const {fetchUser} = UrlState();
 
   useEffect(()=>{
     // console.log(longLink);
     if(error === null && data){
-      
       navigate(`/dashboard?${longLink ? `createNew=${longLink}` : ""}`);
+      fetchUser();
     }
 
   }, [data, error])

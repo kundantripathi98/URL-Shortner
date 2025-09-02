@@ -1,4 +1,4 @@
-import { createContext, useEffect } from "react";
+import { createContext, useContext, useEffect } from "react";
 import useFetch from "./hooks/useFetch";
 import { getCurrentUser } from "./database/apiAuth";
 
@@ -17,5 +17,9 @@ const UrlProvider = ({children}) => {
     {children}
   </UrlContext.Provider>
 };
+
+export const UrlState = () => {
+  return useContext(UrlContext);
+}
 
 export default UrlProvider;
