@@ -1,4 +1,8 @@
-const Context = () => {
+import { createContext } from "react";
+
+const UrlContext = () => {
+
+  const UrlContext = createContext();
   return (
     <div>
       
