@@ -49,3 +49,8 @@ export async function signUp({name, password, email, profile_pic}) {
 
     return data;
 }
+
+export async function logout() {
+   const {error} = await supabase.auth.signOut();
+    if(error) throw new Error(error.message);
+}

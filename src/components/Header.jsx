@@ -10,12 +10,23 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { LinkIcon, LogOut } from "lucide-react";
-import { useState } from "react";
 import { UrlState } from "../Context";
+import { logout } from "../database/apiAuth";
+import { useEffect } from "react";
+import useFetch from "../hooks/useFetch";
 
 const Header = () => {
     const navigate =  useNavigate();
-    const {isAuthenticated} = UrlState();
+    const {user, fetchUser} = UrlState();
+
+    const {loading, fn: fnLogout} = useFetch(logout);
+
+    async function handleLogOut(){
+      await fnLogout();
+      fetchUser();
+      navigate("/");
+      console.log("clicked");
+    }
 
   return (
     <nav className="px-[3%] flex justify-between items-center py-[1.8%]">
@@ -24,19 +35,19 @@ const Header = () => {
       </Link>
 
       <div>
-         {!isAuthenticated ? 
+         {!user ? 
             <Button onClick={() => navigate("/auth")}>Login</Button>
             :(
                 <DropdownMenu>
                     <DropdownMenuTrigger className="rounded-full overflow-hidden cursor-pointer">
-                        <Avatar className="w-[3.5vw] h-[3.5vw]">
-                            <AvatarImage src="https://github.com/shadcn.png" />
-                            <AvatarFallback>KT</AvatarFallback>
+                        <Avatar className="w-[4.5vw] h-[4.5vw]">
+                            <AvatarImage src={user?.user_metadata?.profile_pic} className="w-full h-full object-cover object-center" />
+                            <AvatarFallback>{user?.user_metadata?.name.split(" ")[0][0] + user?.user_metadata?.name.split(" ")[1][0].toUpperCase()}</AvatarFallback>
                         </Avatar>
                     </DropdownMenuTrigger>
 
                     <DropdownMenuContent>
-                        <DropdownMenuLabel>Kundan Tripathi</DropdownMenuLabel>
+                        <DropdownMenuLabel>{user?.user_metadata?.name}</DropdownMenuLabel>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem>
                             <LinkIcon/>
@@ -44,7 +55,7 @@ const Header = () => {
                             </DropdownMenuItem>
                         <DropdownMenuItem className="text-red-400">
                             <LogOut className="text-red-400"/>
-                            <span>Logout</span>
+                            <span onClick={handleLogOut}>Logout</span>
                             </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
