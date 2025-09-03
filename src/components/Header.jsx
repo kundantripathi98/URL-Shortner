@@ -11,10 +11,11 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { LinkIcon, LogOut } from "lucide-react";
 import { useState } from "react";
+import { UrlState } from "../Context";
 
 const Header = () => {
     const navigate =  useNavigate();
-    const user = false;
+    const {isAuthenticated} = UrlState();
 
   return (
     <nav className="px-[3%] flex justify-between items-center py-[1.8%]">
@@ -23,13 +24,13 @@ const Header = () => {
       </Link>
 
       <div>
-         {!user ? 
+         {!isAuthenticated ? 
             <Button onClick={() => navigate("/auth")}>Login</Button>
             :(
                 <DropdownMenu>
                     <DropdownMenuTrigger className="rounded-full overflow-hidden cursor-pointer">
                         <Avatar className="w-[3.5vw] h-[3.5vw]">
-                            <AvatarImage src="https://github.com/shadcn.pn" />
+                            <AvatarImage src="https://github.com/shadcn.png" />
                             <AvatarFallback>KT</AvatarFallback>
                         </Avatar>
                     </DropdownMenuTrigger>
