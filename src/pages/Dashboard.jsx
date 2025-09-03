@@ -1,8 +1,19 @@
 import { Calendar } from "@/components/ui/calendar"
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { UrlState } from "../Context";
+import { useNavigate } from "react-router";
 
 const Dashboard = () => {
     const [date, setDate] = useState(new Date());
+    const navigate = useNavigate();
+    const {isAuthenticated} = UrlState();
+
+    useEffect(()=>{
+      if(!isAuthenticated){
+        navigate(`/auth`);
+      }
+  }, [isAuthenticated]);
+
   return (
     <div className="flex justify-center items-center">
 

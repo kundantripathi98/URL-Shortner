@@ -91,7 +91,7 @@ const Login = () => {
               <CardDescription>
                 If you already have one.
               </CardDescription>
-              {error && <Error message={error.message + "bhadwe maadharchod"}/>}
+              {error && <Error message={error.message}/>}
             </CardHeader>
             
             <CardContent className="space-y-2">
