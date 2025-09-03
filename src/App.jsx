@@ -6,6 +6,7 @@ import Link from "./pages/Link"
 import Auth from "./pages/Auth"
 import RedirectLink from "./pages/RedirectLink"
 import UrlProvider from "./Context"
+import ProtectedRoutes from "./components/ProtectedRoutes"
 
 function App() {
 
@@ -19,7 +20,7 @@ function App() {
         },
         {
           path: "/dashboard",
-          element: <Dashboard/>
+          element: <ProtectedRoutes><Dashboard/></ProtectedRoutes>
         },
         {
           path: "/auth",
@@ -27,7 +28,7 @@ function App() {
         },
          {
           path: "/link/:id",
-          element: <Link/>
+          element: <ProtectedRoutes><Link/></ProtectedRoutes>
         },
          {
           path: "/:id",

@@ -8,11 +8,11 @@ const Dashboard = () => {
     const navigate = useNavigate();
     const {isAuthenticated} = UrlState();
 
-    useEffect(()=>{
-      if(!isAuthenticated){
-        navigate(`/auth`);
-      }
-  }, [isAuthenticated]);
+  //   useEffect(()=>{
+  //     if(!isAuthenticated){
+  //       navigate(`/auth`);
+  //     }
+  // }, [isAuthenticated]);
 
   return (
     <div className="flex justify-center items-center">
