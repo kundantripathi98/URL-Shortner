@@ -10,15 +10,14 @@ const Auth = () => {
   const longLink = searchParams.get("createNew");
   const navigate = useNavigate();
 
-  // const {isAuthenticated, loading} = UrlState();
+  const {isAuthenticated, loading} = UrlState();
 
-  // useEffect(()=>{
-  //   // if(isAuthenticated && !loading){
-  //   //   navigate(`/dashboard?${longLink ? `createNew=${longLink}` : ""}`);
-  //   // }
-  //   // console.log(isAuthenticated, loading);
+  useEffect(()=>{
+    if(isAuthenticated && !loading){
+      navigate(`/dashboard?${longLink ? `createNew=${longLink}` : ""}`);
+    }
     
-  // }, [, loading]);
+  }, [isAuthenticated, loading]);
 
   return (
     <div className="flex flex-col items-center gap-10">
