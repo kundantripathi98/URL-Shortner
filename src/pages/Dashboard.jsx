@@ -9,11 +9,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FilterIcon } from "lucide-react";
 import Error from "../components/Error";
 import useFetch from "../hooks/useFetch";
 import { getUrls } from "../database/apiUrls";
+import { getClicksForUrls } from "../database/apiClicks";
 
 const Dashboard = () => {
   const {user} = UrlState();
@@ -21,15 +22,25 @@ const Dashboard = () => {
 
   const {loading, error, data: urls, fn: fnUrls} = useFetch(getUrls, user?.id);
 
-  const {loading: loadingCLicks, data: clicks, fn: fnClicks} = useFetch(getClicks, urls?.map((url) => url.id));
+  const {loading: loadingCLicks, data: clicks, fn: fnClicks} = useFetch(getClicksForUrls, urls?.map((url) => url.id));
 
-  const handleSearch = (e) => {
-    setSearchQuery(e.target.value);
-  }
+  useEffect(()=>{
+    console.log(user?.id);
+    
+     fnUrls();
+  }, []);
+
+  useEffect(()=>{
+    if(urls?.length) fnClicks();
+  }, [urls?.length]);
+
+  // const filteredUrls = urls.filter((url)=>{
+  //   url.title.toLowerCase().includes(searchQuery.toLowerCase())
+  // });
 
   return (
     <div className="flex flex-col gap-8">
-      {loading && <BarLoader width={"100%"} color="#36d7b7"/>}
+      {loadingCLicks || loading && <BarLoader width={"100%"} color="#36d7b7"/>}
 
       <div className="grid grid-cols-2 gap-4">
         <Card className="">
@@ -59,9 +70,9 @@ const Dashboard = () => {
       </div>
 
       <div className="relative">
-        <Input type="text" placeholder="Filter links....." value={searchQuery} onChange={handleSearch}/>
+        <Input type="text" placeholder="Filter links....." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}/>
         <FilterIcon className="absolute top-2 right-3 scale-[0.8]"/>
-        {/* {error && <Error message={error.message}/>} */}
+        {error && <Error message={error?.message}/>}
       </div>
     </div>
   );
