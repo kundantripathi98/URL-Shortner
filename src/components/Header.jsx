@@ -38,22 +38,21 @@ const Header = () => {
             <Button onClick={() => navigate("/auth")}>Login</Button>
             :(
                 <DropdownMenu>
-                    <DropdownMenuTrigger className="rounded-full overflow-hidden cursor-pointer">
+                    <DropdownMenuTrigger className="rounded-full overflow-hidden cursor-pointer mr-[2.5vw]">
                         <Avatar className="w-[4.5vw] h-[4.5vw]">
                             <AvatarImage src={user?.user_metadata?.profile_pic} className="w-full h-full object-cover object-center" />
                             <AvatarFallback>{user?.user_metadata?.name.split(" ")[0][0] + user?.user_metadata?.name.split(" ")[1][0].toUpperCase()}</AvatarFallback>
                         </Avatar>
                     </DropdownMenuTrigger>
 
-                    <DropdownMenuContent>
+                    <DropdownMenuContent >
                         <DropdownMenuLabel>{user?.user_metadata?.name}</DropdownMenuLabel>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem>
-                          {user?.user_metadata?.email}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem>
-                          <LinkIcon/>My Links
-                        </DropdownMenuItem>
+                        <Link to="/dashboard">
+                          <DropdownMenuItem className="cursor-pointer">
+                            <LinkIcon/>My Links
+                          </DropdownMenuItem>
+                        </Link>
                         <DropdownMenuItem className="text-red-400">
                           <LogOut className="text-red-400"/>
                           <span onClick={handleLogOut}>Logout</span>
