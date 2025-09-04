@@ -10,11 +10,12 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { useEffect, useState } from "react";
-import { FilterIcon } from "lucide-react";
+import { Filter } from "lucide-react";
 import Error from "../components/Error";
 import useFetch from "../hooks/useFetch";
 import { getUrls } from "../database/apiUrls";
 import { getClicksForUrls } from "../database/apiClicks";
+import LinkCard from "../components/LinkCard";
 
 const Dashboard = () => {
   const {user} = UrlState();
@@ -25,22 +26,21 @@ const Dashboard = () => {
   const {loading: loadingCLicks, data: clicks, fn: fnClicks} = useFetch(getClicksForUrls, urls?.map((url) => url.id));
 
   useEffect(()=>{
-    console.log(user?.id);
-    
-     fnUrls();
+    fnUrls()
   }, []);
 
   useEffect(()=>{
     if(urls?.length) fnClicks();
   }, [urls?.length]);
 
-  // const filteredUrls = urls.filter((url)=>{
-  //   url.title.toLowerCase().includes(searchQuery.toLowerCase())
-  // });
+  const filteredUrls = urls?.filter((url)=>(
+    url.title.toLowerCase().includes(searchQuery.toLowerCase())
+  ));
+  
 
   return (
     <div className="flex flex-col gap-8">
-      {loadingCLicks || loading && <BarLoader width={"100%"} color="#36d7b7"/>}
+      {(loadingCLicks || loading) && <BarLoader width={"100%"} color="#36d7b7"/>}
 
       <div className="grid grid-cols-2 gap-4">
         <Card className="">
@@ -49,7 +49,7 @@ const Dashboard = () => {
             </CardHeader>
             
             <CardContent>
-              <p>0</p>
+              <p>{urls?.length}</p>
             </CardContent>
         </Card>
 
@@ -59,7 +59,7 @@ const Dashboard = () => {
               </CardHeader>
               
               <CardContent>
-                <p>0</p>
+                <p>{clicks?.length}</p>
               </CardContent>
         </Card>
       </div>
@@ -69,10 +69,14 @@ const Dashboard = () => {
         <Button>Create Link</Button>
       </div>
 
-      <div className="relative">
+      <div className="relative flex flex-col gap-7">
         <Input type="text" placeholder="Filter links....." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}/>
-        <FilterIcon className="absolute top-2 right-3 scale-[0.8]"/>
+        <Filter className="absolute top-2 right-3 scale-[0.8]"/>
         {error && <Error message={error?.message}/>}
+
+        {(filteredUrls || []).map((url, id) => {
+          return <LinkCard key={id} url={url} fetchUrls={fnUrls}/>
+        })}
       </div>
     </div>
   );
