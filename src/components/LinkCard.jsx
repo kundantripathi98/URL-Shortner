@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { Button } from "@/components/ui/button"
-import { Copy, Delete, Download } from "lucide-react";
+import { Copy, Download, Trash } from "lucide-react";
 
 const LinkCard = ({url, fetchUrls}) => {
 
@@ -37,7 +37,7 @@ const LinkCard = ({url, fetchUrls}) => {
         </Button>
 
         <Button variant="ghost" onClick>
-           <Delete/>
+           <Trash/>
         </Button>
       </div>
     </div>
