@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button"
+import { BarLoader } from "react-spinners";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,7 +13,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { LinkIcon, LogOut } from "lucide-react";
 import { UrlState } from "../Context";
 import { logout } from "../database/apiAuth";
-import { useEffect } from "react";
 import useFetch from "../hooks/useFetch";
 
 const Header = () => {
@@ -49,17 +49,21 @@ const Header = () => {
                         <DropdownMenuLabel>{user?.user_metadata?.name}</DropdownMenuLabel>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem>
-                            <LinkIcon/>
-                            My Links
-                            </DropdownMenuItem>
+                          {user?.user_metadata?.email}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>
+                          <LinkIcon/>My Links
+                        </DropdownMenuItem>
                         <DropdownMenuItem className="text-red-400">
-                            <LogOut className="text-red-400"/>
-                            <span onClick={handleLogOut}>Logout</span>
-                            </DropdownMenuItem>
+                          <LogOut className="text-red-400"/>
+                          <span onClick={handleLogOut}>Logout</span>
+                        </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
             )}
       </div>
+
+      {loading && <BarLoader className="mb-4" width={"100%"} color="#36d7b7"/>}
     </nav>
   );
 };
