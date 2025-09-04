@@ -25,7 +25,6 @@ const Header = () => {
       await fnLogout();
       fetchUser();
       navigate("/");
-      console.log("clicked");
     }
 
   return (
