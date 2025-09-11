@@ -35,6 +35,7 @@ const Auth = () => {
         </TabsList>
         <TabsContent value="login"><Login/></TabsContent>
         <TabsContent value="signup"><Signup/></TabsContent>
+        
       </Tabs>
     </div>
   );
