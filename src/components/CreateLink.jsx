@@ -36,14 +36,13 @@ const CreateLink = () => {
               <Input id="title" placeholder="Short Link's Title" defaultValue={longLink ? longLink : null} />
               <Error message={"some error"}/>
 
-              <Input id="username-1" placeholder="Enter your Loooong URL" defaultValue="@peduarte" />
+              <Input id="username-1" placeholder="Enter your Loooong URL" />
               <Error message={"some error"}/>
 
               <div className="flex items-center gap-2">
-                <Card className="p-2">trimrr.in</Card>
-                <Input id="username-1" placeholder="Short Link's Title"/>
+                <Card className="p-2">trimrr.in</Card>/
+                <Input id="username-1" placeholder="Custom link (Optional)"/>
               </div>
-
               <Error message={"some error"}/>
           </div>
           <DialogFooter>
