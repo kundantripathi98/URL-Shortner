@@ -1,22 +1,32 @@
 import { Link } from "react-router";
 import { Button } from "@/components/ui/button"
 import { Copy, Download, Trash } from "lucide-react";
+import { useState } from "react";
 
-const LinkCard = ({url, fetchUrls}) => {
+  const LinkCard = ({url, fetchUrls}) => {
+  const [isCopied, setIsCopied] = useState(false);
 
-    const downloadImage = () => {
-        const imageUrl = url?.qr;
-        const fileName = url?.title;
+  const downloadImage = () => {
+    const imageUrl = url?.qr_code;
+    const fileName = url?.title;
 
-        const anchor = document.createElement("a");
-        anchor.href = imageUrl;
-        anchor.download = fileName;
+    const anchor = document.createElement("a");
+    anchor.href = imageUrl;
+    anchor.download = fileName;
 
-        document.appendChild(anchor);
-        anchor.click();
+    document.appendChild(anchor);
+    anchor.click();
 
-        document.body.removeChild(anchor);
-    }
+    document.body.removeChild(anchor);
+  }
+
+  const handleCopy = ()=>{
+    setIsCopied(true);
+    navigator.clipboard.writeText(`https://trimmr.in/${url?.short_url}`);
+
+    setTimeout(() => setIsCopied(false), 2000);
+  }
+    
   return (
     <div className="flex flex-col md:flex-row gap-5 border p-4 bg-gray-900 rounded-lg">
       <img src={url?.qr_code} className="h-32 object-contain ring ring-blue-500 self-start" alt="qr code" />
@@ -28,9 +38,12 @@ const LinkCard = ({url, fetchUrls}) => {
       </Link>
 
       <div className="flex gap-2">
-        <Button variant="ghost" onClick={() => navigator.clipboard.writeText(`https://trimmr.in/${url?.short_url}`)}>
+        <div className="relative">
+          <Button variant="ghost" onClick={handleCopy}>
             <Copy/>
         </Button>
+        {isCopied && <p className="absolute whitespace-nowrap">link copied</p>}
+        </div>
 
         <Button variant="ghost" onClick={downloadImage}>
             <Download/>
