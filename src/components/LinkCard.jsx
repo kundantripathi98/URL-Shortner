@@ -2,6 +2,9 @@ import { Link } from "react-router";
 import { Button } from "@/components/ui/button"
 import { Copy, Download, Trash } from "lucide-react";
 import { useState } from "react";
+import useFetch from "../hooks/useFetch";
+import { deleteUrl } from "../database/apiUrls";
+import { BeatLoader } from "react-spinners";
 
   const LinkCard = ({url, fetchUrls}) => {
   const [isCopied, setIsCopied] = useState(false);
@@ -26,6 +29,8 @@ import { useState } from "react";
       console.error("Download failed:", error);
     }
   };
+
+  const {loading: loadingDelete, fn: fnDelete} = useFetch(deleteUrl, url?.id);
 
   const handleCopy = ()=>{
     setIsCopied(true);
@@ -60,8 +65,8 @@ import { useState } from "react";
             <Download/>
         </Button>
 
-        <Button variant="ghost" >
-           <Trash/>
+        <Button variant="ghost" onClick={() => fnDelete().then(()=> fetchUrls())}>
+           {loadingDelete ? <BeatLoader size={5} color="white"/> : <Trash/>}
         </Button>
       </div>
     </div>
