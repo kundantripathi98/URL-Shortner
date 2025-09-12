@@ -1,4 +1,4 @@
-import supabase from "./supabase";
+import supabase, { supabaseUrl } from "./supabase";
 
 export async function getUrls(user_id) {
     const {data, error} = await supabase.from("urls").select("*").eq("user_id", user_id);
@@ -18,6 +18,40 @@ export async function deleteUrl(id) {
     if(error){
         console.log(error.message);
         throw new Error("Unable to delete URL");
+    }
+
+    return data;
+}
+
+export async function createUrl({title, longUrl, customUrl, user_id}, qr_code) {
+    const shortUrl = Math.random().toString(36).substring(2,8);
+    
+    const fileName = `qr-${shortUrl}`;
+
+    const {error: storageError} = await supabase.storage
+    .from("Qr-code")
+    .upload(fileName, qr_code);
+    
+    if(storageError) throw new Error(storageError.message);
+    
+    const qr = `${supabaseUrl}/storage/v1/object/public/Qr-Code/${fileName}`
+    
+    const {data, error} = await supabase
+        .from("urls")
+        .insert([
+            {
+            title,
+            original_url: longUrl,
+            shortUrl,
+            customUrl: customUrl || null,
+            qr_code: qr
+            },
+        ])
+        .select();
+
+    if(error){
+        console.log(error.message);
+        throw new Error("Error creating the short URL");
     }
 
     return data;
