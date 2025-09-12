@@ -6,19 +6,26 @@ import { useState } from "react";
   const LinkCard = ({url, fetchUrls}) => {
   const [isCopied, setIsCopied] = useState(false);
 
-  const downloadImage = () => {
-    const imageUrl = url?.qr_code;
-    const fileName = url?.title;
+  const downloadImage = async () => {
+    try {
+      const response = await fetch(url?.qr_code);
+      const blob = await response.blob();
 
-    const anchor = document.createElement("a");
-    anchor.href = imageUrl;
-    anchor.download = fileName;
+      const objectUrl = URL.createObjectURL(blob);
 
-    document.appendChild(anchor);
-    anchor.click();
+      const anchor = document.createElement("a");
+      anchor.href = objectUrl;
+      anchor.download = url?.title || "qr-code.png";
 
-    document.body.removeChild(anchor);
-  }
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+
+      URL.revokeObjectURL(objectUrl); // cleanup
+    } catch (error) {
+      console.error("Download failed:", error);
+    }
+  };
 
   const handleCopy = ()=>{
     setIsCopied(true);
@@ -42,14 +49,18 @@ import { useState } from "react";
           <Button variant="ghost" onClick={handleCopy}>
             <Copy/>
         </Button>
-        {isCopied && <p className="absolute whitespace-nowrap">link copied</p>}
+        {isCopied && (
+          <p className="absolute whitespace-nowrap mt-2 bg-black text-white text-xs px-2 py-1 rounded-md shadow-md">
+            link copied
+          </p>
+        )}
         </div>
 
         <Button variant="ghost" onClick={downloadImage}>
             <Download/>
         </Button>
 
-        <Button variant="ghost" onClick>
+        <Button variant="ghost" >
            <Trash/>
         </Button>
       </div>
