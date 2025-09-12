@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { useEffect, useState } from "react";
-import { Filter, Users } from "lucide-react";
+import { Filter } from "lucide-react";
 import Error from "../components/Error";
 import useFetch from "../hooks/useFetch";
 import { getUrls } from "../database/apiUrls";
@@ -31,10 +31,6 @@ const Dashboard = () => {
 
   useEffect(()=>{
     if(urls?.length) fnClicks();
-    
-
-    // console.log(urls?.length, clicks?.length);
-    
   }, [urls?.length]);
 
   const filteredUrls = urls?.filter((url)=>(
