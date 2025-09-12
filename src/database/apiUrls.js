@@ -2,6 +2,8 @@ import supabase from "./supabase";
 
 export async function getUrls(user_id) {
     const {data, error} = await supabase.from("urls").select("*").eq("user_id", user_id);
+    console.log(data, "getUrl function succefully initiated");
+    
 
     if(error){
         console.log(error.message);
