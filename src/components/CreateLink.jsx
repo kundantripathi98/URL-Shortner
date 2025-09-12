@@ -40,8 +40,8 @@ const CreateLink = () => {
               <Error message={"some error"}/>
 
               <div className="flex items-center gap-2">
-                <Card></Card>
-                <Input id="username-1" placeholder="Short Link's Title" defaultValue="@peduarte" />
+                <Card className="p-2">trimrr.in</Card>
+                <Input id="username-1" placeholder="Short Link's Title"/>
               </div>
 
               <Error message={"some error"}/>
