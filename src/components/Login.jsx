@@ -53,7 +53,7 @@ const Login = () => {
       navigate(`/dashboard?${longLink ? `createNew=${longLink}` : ""}`);
       fetchUser();
     }
-    console.log(data);
+    // console.log(data);
     
 
   }, [data, error])
