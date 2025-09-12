@@ -16,6 +16,7 @@ import useFetch from "../hooks/useFetch";
 import { getUrls } from "../database/apiUrls";
 import { getClicksForUrls } from "../database/apiClicks";
 import LinkCard from "../components/LinkCard";
+import CreateLink from "../components/CreateLink";
 
 const Dashboard = () => {
   const {user} = UrlState();
@@ -66,7 +67,8 @@ const Dashboard = () => {
 
       <div className="flex justify-between">
         <h1 className="text-4xl font-extrabold">My Links</h1>
-        <Button>Create Link</Button>
+        {/* <Button>Create Link</Button> */}
+        <CreateLink/>
       </div>
 
       <div className="relative flex flex-col gap-7">
