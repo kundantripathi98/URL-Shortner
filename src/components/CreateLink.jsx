@@ -15,12 +15,20 @@ import {
 import {Card} from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import Error from "./Error";
+import { useState } from "react";
 
 const CreateLink = () => {
     const {user} = UrlState();
     const navigate  = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
     const longLink = searchParams.get("createNew");
+
+    const [errors, setErrors] = useState({});
+    const [formValues, setFormValues] = useState({
+        title: "",
+        longUrl: longUrl ? longUrl : "",
+        customUrl : "",
+    })
 
   return (
     <Dialog>
@@ -30,7 +38,7 @@ const CreateLink = () => {
         </DialogTrigger>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>Create New</DialogTitle>
+            <DialogTitle className="font-bold text-2xl">Create New</DialogTitle>
           </DialogHeader>
           <div className="grid gap-4">
               <Input id="title" placeholder="Short Link's Title" defaultValue={longLink ? longLink : null} />
