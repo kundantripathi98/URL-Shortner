@@ -42,7 +42,7 @@ export async function createUrl({title, longUrl, customUrl, user_id}, qr_code) {
             {
             title,
             original_url: longUrl,
-            shortUrl,
+            short_url: shortUrl,
             custom_url: customUrl || null,
             qr_code: qr
             },
