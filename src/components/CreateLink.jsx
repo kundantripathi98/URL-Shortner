@@ -15,7 +15,7 @@ import {
 import {Card} from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import Error from "./Error";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as Yup from "yup";
 import QRCode from "react-qrcode-logo";
 import useFetch from "../hooks/useFetch";
@@ -46,19 +46,30 @@ const CreateLink = () => {
     const handleChange = (e) => {
       setFormValues({
         ...formValues,
-        [e.target.id]: [e.target.value]
+        [e.target.id]: e.target.value
       });
     };
 
+    
     const {loading, error, data, fn: fnCreateUrl} = useFetch(createUrl, {...formValues, user_id: user?.id});
+
+    useEffect(()=>{
+      if(error === null && data){
+        navigate(`/link/${data[0].id}`)
+      }
+    }, [error, data]);
 
     const createNewLink = async () => {
       setErrors([]);
 
       try{
         await schema.validate(formValues, {abortEarly: false});
+        const canvas = qrRef.current.canvasRef.current;
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve));
+        console.log(blob);
+        
 
-        await fnCreateUrl();
+        await fnCreateUrl(blob);
 
       } catch (e) {
           const newError = {};
@@ -83,22 +94,23 @@ const CreateLink = () => {
           </DialogHeader>
 
           {formValues?.longUrl && <QRCode value={String(formValues.longUrl)} size={200} ref={qrRef}/>}
+
           <div className="grid gap-4">
               <Input id="title" placeholder="Short Link's Title" defaultValue={longLink ? longLink : null} value={formValues.title} onChange={handleChange}/>
-               {errors && <Error message={errors.message}/>}
+               {errors.title && <Error message={errors.title}/>}
 
               <Input id="longUrl" placeholder="Enter your Loooong URL" value={formValues.longUrl} onChange={handleChange}/>
-               {errors && <Error message={errors.message}/>}
+               {errors.longUrl && <Error message={errors.longUrl}/>}
 
               <div className="flex items-center gap-2">
                 <Card className="p-2">trimrr.in</Card>/
                 <Input id="customUrl" placeholder="Custom link (Optional)" value={formValues.customUrl} onChange={handleChange}/>
               </div>
-               {errors && <Error message={errors.message}/>}
+               {error && <Error message={error.message}/>}
           </div>
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="outline">Cancle</Button>
+              <Button disabled={loading} variant="outline">Cancle</Button>
             </DialogClose>
             <Button onClick={createNewLink} variant="destructive">{loading ? <BeatLoader size={10} color="white"/> : "Create"}</Button>
           </DialogFooter>
