@@ -19,7 +19,7 @@ const RedirectLink = () => {
 
   useEffect(()=>{
     if(!loading && data) fnStats();
-  }, [loading]);
+  }, []);
 
   if(loading || loadingStats){
     return <>
