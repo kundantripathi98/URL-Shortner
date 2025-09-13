@@ -10,7 +10,7 @@ const RedirectLink = () => {
 
   const {loading: loadingStats, fn: fnStats} = useFetch(storeClicks, {
     id: data?.id,
-    orignalUrl: data?.orignal_url,
+    orignal_url: data?.orignal_url,
   });
 
   useEffect(()=>{
