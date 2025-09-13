@@ -57,3 +57,14 @@ export async function createUrl({title, longUrl, customUrl, user_id}, qr_code) {
 
     return data;
 }
+
+export async function deleteUrl(id) {
+    const {data, error} = await supabase.from("urls").delete("*").eq("id", id);
+    
+    if(error){
+        console.log(error.message);
+        throw new Error("Unable to delete URL");
+    }
+
+    return data;
+}
