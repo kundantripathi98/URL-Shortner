@@ -41,6 +41,7 @@ export async function createUrl({title, longUrl, customUrl, user_id}, qr_code) {
         .insert([
             {
             title,
+            user_id,
             original_url: longUrl,
             short_url: shortUrl,
             custom_url: customUrl || null,
