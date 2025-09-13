@@ -58,8 +58,9 @@ export async function createUrl({title, longUrl, customUrl, user_id}, qr_code) {
     return data;
 }
 
-export async function deleteUrl(id) {
-    const {data, error} = await supabase.from("urls").delete("*").eq("id", id);
+
+export async function getLongUrl(id) {
+    const {data, error} = await supabase.from("urls").select("id, original_url").or(`short_url.eq.${id}, custom_url.eq.${id}`);
     
     if(error){
         console.log(error.message);
