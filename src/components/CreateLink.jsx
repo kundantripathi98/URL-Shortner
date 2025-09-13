@@ -53,8 +53,6 @@ const CreateLink = () => {
     const {loading, error, data, fn: fnCreateUrl} = useFetch(createUrl, {...formValues, user_id: user?.id});
 
     const createNewLink = async () => {
-      console.log("clicked");
-      
       setErrors([]);
 
       try{
