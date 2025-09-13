@@ -29,7 +29,7 @@ export async function createUrl({title, longUrl, customUrl, user_id}, qr_code) {
     const fileName = `qr-${shortUrl}`;
 
     const {error: storageError} = await supabase.storage
-    .from("Qr-code")
+    .from("Qr-Code")
     .upload(fileName, qr_code);
     
     if(storageError) throw new Error(storageError.message);
