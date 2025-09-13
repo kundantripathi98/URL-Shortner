@@ -15,14 +15,20 @@ import {
 import {Card} from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import Error from "./Error";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import * as Yup from "yup";
+import QRCode from "react-qrcode-logo";
+import useFetch from "../hooks/useFetch";
+import { createUrl } from "../database/apiUrls";
+import { BeatLoader } from "react-spinners";
+
 
 const CreateLink = () => {
     const {user} = UrlState();
     const navigate  = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
     const longLink = searchParams.get("createNew");
+    const qrRef = useRef(null);
 
     const [errors, setErrors] = useState({});
     const [formValues, setFormValues] = useState({
@@ -44,8 +50,31 @@ const CreateLink = () => {
       });
     };
 
+    const {loading, error, data, fn: fnCreateUrl} = useFetch(createUrl, {...formValues, user_id: user?.id});
+
+    const createNewLink = async () => {
+      console.log("clicked");
+      
+      setErrors([]);
+
+      try{
+        await schema.validate(formValues, {abortEarly: false});
+
+        await fnCreateUrl();
+
+      } catch (e) {
+          const newError = {};
+
+          e?.inner?.forEach(err => {
+            newError[err.path] = err.message
+          });
+
+          setErrors(newError);
+      }
+    }
+
   return (
-    <Dialog defaultOpen={longLink} onOpenChange={(res)=> {if(!res) setSearchParams({})}}>
+    <Dialog defaultOpen={longLink} onOpenChange={(res)=> {if (!res) setSearchParams({})}}>
       <form>
         <DialogTrigger asChild>
           <Button variant="destructive">Create New Link</Button>
@@ -54,24 +83,26 @@ const CreateLink = () => {
           <DialogHeader>
             <DialogTitle className="font-bold text-2xl">Create New</DialogTitle>
           </DialogHeader>
-          <div className="grid gap-4">
-              <Input id="title" placeholder="Short Link's Title" defaultValue={longLink ? longLink : null} value={formValues.title} />
-              <Error message={"some error"}/>
 
-              <Input id="longUrl" placeholder="Enter your Loooong URL" value={formValues.longUrl}/>
-              <Error message={"some error"}/>
+          {formValues?.longUrl && <QRCode value={String(formValues.longUrl)} size={200} ref={qrRef}/>}
+          <div className="grid gap-4">
+              <Input id="title" placeholder="Short Link's Title" defaultValue={longLink ? longLink : null} value={formValues.title} onChange={handleChange}/>
+               {errors && <Error message={errors.message}/>}
+
+              <Input id="longUrl" placeholder="Enter your Loooong URL" value={formValues.longUrl} onChange={handleChange}/>
+               {errors && <Error message={errors.message}/>}
 
               <div className="flex items-center gap-2">
                 <Card className="p-2">trimrr.in</Card>/
-                <Input id="customUrl" placeholder="Custom link (Optional)" value={formValues.customUrl}/>
+                <Input id="customUrl" placeholder="Custom link (Optional)" value={formValues.customUrl} onChange={handleChange}/>
               </div>
-              <Error message={"some error"}/>
+               {errors && <Error message={errors.message}/>}
           </div>
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="outline">Cancle</Button>
             </DialogClose>
-            <Button type="submit">Create</Button>
+            <Button onClick={createNewLink}>{loading ? <BeatLoader size={10} color="white"/> : "Create"}</Button>
           </DialogFooter>
         </DialogContent>
       </form>
