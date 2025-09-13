@@ -102,7 +102,7 @@ const CreateLink = () => {
             <DialogClose asChild>
               <Button variant="outline">Cancle</Button>
             </DialogClose>
-            <Button onClick={createNewLink}>{loading ? <BeatLoader size={10} color="white"/> : "Create"}</Button>
+            <Button onClick={createNewLink} variant="destructive">{loading ? <BeatLoader size={10} color="white"/> : "Create"}</Button>
           </DialogFooter>
         </DialogContent>
       </form>
