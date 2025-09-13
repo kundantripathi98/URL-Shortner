@@ -1,9 +1,35 @@
+import { useParams } from "react-router";
+import useFetch from "../hooks/useFetch";
+import { getLongUrl, storeClicks } from "../database/apiUrls";
+import { useEffect } from "react";
+import { BarLoader } from "react-spinners";
+
 const RedirectLink = () => {
-  return (
-    <div>
-      redirecting
-    </div>
-  );
+  const {id} = useParams();
+  const {loading, data, fn: fnGetLongUrl} = useFetch(getLongUrl, id);
+
+  const {loading: loadingStats, fn: fnStats} = useFetch(storeClicks, {
+    id: data?.id,
+    orignalUrl: data?.orignal_url,
+  });
+
+  useEffect(()=>{
+    fnGetLongUrl();
+  }, []);
+
+  useEffect(()=>{
+    if(!loading && data) fnStats();
+  }, [loading]);
+
+  if(loading || loadingStats){
+    return <>
+      <BarLoader width={"100%"} color="#36d7b7"/>
+      <br />
+      Redirecting....
+    </>
+  }
+
+  return null;
 };
 
 export default RedirectLink;
