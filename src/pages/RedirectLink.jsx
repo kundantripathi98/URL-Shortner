@@ -12,7 +12,7 @@ const RedirectLink = () => {
 
   const {loading: loadingStats, fn: fnStats} = useFetch(storeClicks, {
     id: data?.id,
-    orignal_url: data?.orignal_url,
+    original_url: data?.orignal_url,
   });
 
   useEffect(()=>{
@@ -20,16 +20,16 @@ const RedirectLink = () => {
 
     console.log(data, "data logged");
     
-  }, []);
+  }, [id]);
 
   useEffect(()=>{
     if(!loading && data) fnStats();
-    // if(!loading && data){
-    //   fnStats()
-    // }else{
-    //   console.log("nothing logged");
+    if(!loading && data){
+      fnStats()
+    }else{
+      console.log("nothing logged");
       
-    // };
+    };
   }, []);
 
   if(loading || loadingStats){
