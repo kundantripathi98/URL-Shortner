@@ -23,7 +23,7 @@ const RedirectLink = () => {
   }, []);
 
   useEffect(()=>{
-    // if(!loading && data) fnStats();
+    if(!loading && data) fnStats();
     // if(!loading && data){
     //   fnStats()
     // }else{
