@@ -18,7 +18,7 @@ const RedirectLink = () => {
   useEffect(()=>{
     fnGetLongUrl();
 
-    console.log(user, "data logged");
+    console.log(data, "data logged");
     
   }, []);
 
