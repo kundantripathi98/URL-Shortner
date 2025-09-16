@@ -84,7 +84,7 @@ export const storeClicks = async ({id, originalUrl}) => {
 
         // // https://ip-api.com/json/
         // // const response = await fetch(`${API_ENDPOINT}api-key=${API_KEY}`); 
-        const response = await fetch("https://ipapi/json"); 
+        const response = await fetch("https://ipapi.co/json/"); 
 
         const {city, country_name: country} = await response.json();
 
