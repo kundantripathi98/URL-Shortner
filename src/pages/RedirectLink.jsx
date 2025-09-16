@@ -12,31 +12,19 @@ const RedirectLink = () => {
 
   const {loading: loadingStats, fn: fnStats} = useFetch(storeClicks, {
     id: data?.id,
-    original_url: data?.orignal_url,
+    originalUrl: data?.original_url,
   });
 
-  // useEffect(()=>{
-  //   async function fetchdata(params) {
-  //     await fnGetLongUrl();
-  //     console.log(data, "data logged");
-      
-      
-  //   }
+  useEffect(()=>{
+    fnGetLongUrl();
+  }, []);
 
-  //   fetchdata();
-    
-  // }, []);
-
-  // useEffect(()=>{
-  //   fnStats()
-  //   // if(!loading && data) fnStats();
-  //   if(!loading && data){
-  //     fnStats()
-  //   }else{
-  //     console.log("nothing logged");
-      
-  //   }
-  // }, [loading]);
+  useEffect(()=>{
+    fnStats()
+    if(!loading && data){
+      fnStats();
+    }
+  }, [loading]);
 
   if(loading || loadingStats){
     return <>
