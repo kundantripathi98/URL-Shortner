@@ -88,14 +88,14 @@ export const storeClicks = async ({id, originalUrl}) => {
 
         const {city, country_name: country} = await response.json();
 
-        // await supabase.from("clicks").insert({
-        //     url_id: id,
-        //     city,
-        //     device,
-        //     country
-        // });
+        await supabase.from("clicks").insert({
+            url_id: id,
+            city: city,
+            device: device,
+            country: country,
+        });
 
-        //window.location.href = original_link;
+        window.location.href = originalUrl;
 
         // console.log(original_url, "getting the link here");
         
