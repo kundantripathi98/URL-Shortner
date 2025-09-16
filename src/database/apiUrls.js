@@ -61,11 +61,11 @@ export async function createUrl({title, longUrl, customUrl, user_id}, qr_code) {
 
 
 export async function getLongUrl(id) {
-    const {data, error} = await supabase.from("urls").select("id, original_url").or(`short_url.eq."${id}", custom_url.eq."${id}"`);
+    const {data, error} = await supabase.from("urls").select("id, original_url").or(`short_url.eq.${id}, custom_url.eq.${id}`);
     
     if(error){
         console.log(error.message);
-        throw new Error("Unable to delete URL");
+        throw new Error("Unable to fetch URL");
     }
 
     return data;
@@ -74,27 +74,34 @@ export async function getLongUrl(id) {
 const parser = new UAParser();
 
 export const storeClicks = async ({id, original_url}) => {
+
     try {
-        const res = parser.getResult();
-        const device = res.type || "desktop";
-        const API_ENDPOINT = "https://api.ipdata.co/?";
-        const API_KEY = "ed2321c4ca39e8439952764bdbf462cc31c2629bf106b7292d111666";
-        // https://api.ipdata.co/?api-key=ed2321c4ca39e8439952764bdbf462cc31c2629bf106b7292d111666"
+        // const res = parser.getResult();
+        // const device = res.type || "desktop";
+        // // const API_ENDPOINT = "https://api.ipdata.co/?";
+        // // const API_KEY = "ed2321c4ca39e8439952764bdbf462cc31c2629bf106b7292d111666";
+        // // https://api.ipdata.co/?api-key=ed2321c4ca39e8439952764bdbf462cc31c2629bf106b7292d111666"
 
-        // https://ip-api.com/json/
-        // const response = await fetch(`${API_ENDPOINT}api-key=${API_KEY}`); 
-        const response = await fetch(`${API_ENDPOINT}api-key=${API_KEY}`); 
+        // // https://ip-api.com/json/
+        // // const response = await fetch(`${API_ENDPOINT}api-key=${API_KEY}`); 
+        // const response = await fetch("https://ipapi/json"); 
 
-        const {city, country_name: country} = await response.json();
+        // const {city, country_name: country} = await response.json();
 
-        await supabase.from("clicks").insert({
-            url_id: id,
-            city,
-            device,
-            country
-        });
+        // await supabase.from("clicks").insert({
+        //     url_id: id,
+        //     city,
+        //     device,
+        //     country
+        // });
 
-        window.location.href = original_url;
+        //window.location.href = original_link;
+
+        // console.log(original_url, "getting the link here");
+        
+
+        // console.log("Redirecting to:", original_url);
+        
     } catch (err) {
         console.log("Error recording click:", err);
         
