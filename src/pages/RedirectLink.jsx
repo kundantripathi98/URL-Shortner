@@ -15,28 +15,28 @@ const RedirectLink = () => {
     original_url: data?.orignal_url,
   });
 
-  useEffect(()=>{
-    async function fetchdata(params) {
-      await fnGetLongUrl();
-      console.log(data, "data logged");
+  // useEffect(()=>{
+  //   async function fetchdata(params) {
+  //     await fnGetLongUrl();
+  //     console.log(data, "data logged");
       
       
-    }
+  //   }
 
-    fetchdata();
+  //   fetchdata();
     
-  }, []);
+  // }, []);
 
-  useEffect(()=>{
-    fnStats()
-    // if(!loading && data) fnStats();
-    if(!loading && data){
-      fnStats()
-    }else{
-      console.log("nothing logged");
+  // useEffect(()=>{
+  //   fnStats()
+  //   // if(!loading && data) fnStats();
+  //   if(!loading && data){
+  //     fnStats()
+  //   }else{
+  //     console.log("nothing logged");
       
-    }
-  }, [loading]);
+  //   }
+  // }, [loading]);
 
   if(loading || loadingStats){
     return <>
