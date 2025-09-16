@@ -7,7 +7,7 @@ import { UrlState } from "../Context";
 
 const RedirectLink = () => {
   const {id} = useParams();
-  const {user} = UrlState()
+  // const {user} = UrlState()
   const {loading, data, fn: fnGetLongUrl} = useFetch(getLongUrl, id);
 
   const {loading: loadingStats, fn: fnStats} = useFetch(storeClicks, {
