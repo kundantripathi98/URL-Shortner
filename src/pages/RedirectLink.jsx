@@ -1,9 +1,10 @@
 import { useParams } from "react-router";
 import useFetch from "../hooks/useFetch";
-import { getLongUrl, storeClicks } from "../database/apiUrls";
+import { getLongUrl } from "../database/apiUrls";
 import { useEffect } from "react";
 import { BarLoader } from "react-spinners";
 import { UrlState } from "../Context";
+import { storeClicks } from "../database/apiClicks";
 
 const RedirectLink = () => {
   const {id} = useParams();
