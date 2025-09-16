@@ -73,11 +73,11 @@ export async function getLongUrl(id) {
 
 const parser = new UAParser();
 
-export const storeClicks = async ({id, original_url}) => {
+export const storeClicks = async ({id, originalUrl}) => {
 
     try {
         const res = parser.getResult();
-        // const device = res.type || "desktop";
+        const device = res.type || "desktop";
         // // const API_ENDPOINT = "https://api.ipdata.co/?";
         // // const API_KEY = "ed2321c4ca39e8439952764bdbf462cc31c2629bf106b7292d111666";
         // // https://api.ipdata.co/?api-key=ed2321c4ca39e8439952764bdbf462cc31c2629bf106b7292d111666"
