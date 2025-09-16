@@ -61,7 +61,7 @@ export async function createUrl({title, longUrl, customUrl, user_id}, qr_code) {
 
 
 export async function getLongUrl(id) {
-    const {data, error} = await supabase.from("urls").select("id, original_url").or(`short_url.eq.${id}, custom_url.eq.${id}`);
+    const {data, error} = await supabase.from("urls").select("id, original_url").or(`short_url.eq.${id}, custom_url.eq.${id}`).single();
     
     if(error){
         console.log(error.message);
@@ -76,7 +76,7 @@ const parser = new UAParser();
 export const storeClicks = async ({id, original_url}) => {
 
     try {
-        // const res = parser.getResult();
+        const res = parser.getResult();
         // const device = res.type || "desktop";
         // // const API_ENDPOINT = "https://api.ipdata.co/?";
         // // const API_KEY = "ed2321c4ca39e8439952764bdbf462cc31c2629bf106b7292d111666";
