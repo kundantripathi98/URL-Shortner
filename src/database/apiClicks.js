@@ -42,7 +42,7 @@ export const storeClicks = async ({id, originalUrl}) => {
         // console.log(original_url, "getting the link here");
         
 
-        // console.log("Redirecting to:", original_url);
+
         
     } catch (err) {
         console.log("Error recording click:", err);
