@@ -40,10 +40,6 @@ export const storeClicks = async ({id, originalUrl}) => {
         window.location.href = originalUrl;
 
         // console.log(original_url, "getting the link here");
-        
-
-
-        
     } catch (err) {
         console.log("Error recording click:", err);
         
