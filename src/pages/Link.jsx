@@ -3,6 +3,7 @@ import { UrlState } from "../Context";
 import useFetch from "../hooks/useFetch";
 import { deleteUrl, getUrl } from "../database/apiUrls";
 import { getClicksForUrls } from "../database/apiClicks";
+import { BarLoader } from "react-spinners";
 
 
 const Link = () => {
@@ -17,9 +18,11 @@ const Link = () => {
   const {loading: loadingDelete, fn: fnDelete} = useFetch(deleteUrl, id);
 
   return (
-    <div>
-      link
-    </div>
+    <>
+      {(loading || loadingStats) && (
+        <BarLoader className="mb-4" width={"100%"} color="#36d7b7"/>
+      )}
+    </>
   );
 };
 

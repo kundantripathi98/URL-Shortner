@@ -32,6 +32,8 @@ const Dashboard = () => {
 
   useEffect(()=>{
     if(urls?.length) fnClicks();
+    console.log(clicks);
+    
   }, [urls?.length]);
 
   const filteredUrls = urls?.filter((url)=>(
