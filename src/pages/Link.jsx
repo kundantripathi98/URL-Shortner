@@ -9,10 +9,10 @@ const Link = () => {
   const {id} = useParams();
   const {user} = UrlState();
 
-  const {data: url, loading, fn, error} = useFetch(getUrl, id);
+  const {data: url, loading, fn, error} = useFetch(getUrl, {id, user_id: user?.id});
 
   const {loading: loadingStats, data: stats, fn: fnStats} = useFetch(getClicksForUrls, id);
-  
+
   return (
     <div>
       link
