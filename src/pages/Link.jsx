@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import { UrlState } from "../Context";
 import useFetch from "../hooks/useFetch";
 import { deleteUrl, getUrl } from "../database/apiUrls";
