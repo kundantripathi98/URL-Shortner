@@ -1,118 +1,164 @@
-import { useNavigate, useParams } from "react-router";
-import { UrlState } from "../Context";
-import useFetch from "../hooks/useFetch";
+// import DeviceStats from "@/components/device-stats";
+// import Location from "@/components/location-stats";
+import {Button} from "@/components/ui/button";
+import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
+import {UrlState} from "@/context";
+import {Copy, Download, LinkIcon, Trash} from "lucide-react";
+import {useEffect} from "react";
+import {useNavigate, useParams} from "react-router";
+import {BarLoader, BeatLoader} from "react-spinners";
+import { getClicksForUrl } from "../database/apiClicks";
 import { deleteUrl, getUrl } from "../database/apiUrls";
-import { getClicksForUrls } from "../database/apiClicks";
-import { BarLoader, BeatLoader } from "react-spinners";
-import { useEffect, useState } from "react";
-import { Copy, Download, LinkIcon, Trash } from "lucide-react";
-import { Button } from "@/components/ui/button"
+import useFetch from "../hooks/useFetch";
 
+const LinkPage = () => {
+  const downloadImage = () => {
+    const imageUrl = url?.qr;
+    const fileName = url?.title;
 
-const Link = () => {
-  const {id} = useParams();
-  const {user} = UrlState();
+    // Create an anchor element
+    const anchor = document.createElement("a");
+    anchor.href = imageUrl;
+    anchor.download = fileName;
+
+    // Append the anchor to the body
+    document.body.appendChild(anchor);
+
+    // Trigger the download by simulating a click event
+    anchor.click();
+
+    // Remove the anchor from the document
+    document.body.removeChild(anchor);
+  };
   const navigate = useNavigate();
-  const [isCopied, setIsCopied] = useState(false);
+  const {user} = UrlState();
+  const {id} = useParams();
+  const {
+    loading,
+    data: url,
+    fn,
+    error,
+  } = useFetch(getUrl, {id, user_id: user?.id});
 
-  const {data: url, loading, fn, error} = useFetch(getUrl, {id, user_id: user?.id});
+  const {
+    loading: loadingStats,
+    data: stats,
+    fn: fnStats,
+  } = useFetch(getClicksForUrl, id);
 
-  const {loading: loadingStats, data: stats, fn: fnStats} = useFetch(getClicksForUrls, id);
+  const {loading: loadingDelete, fn: fnDelete} = useFetch(deleteUrl, id);
 
-  useEffect(()=>{
+  useEffect(() => {
     fn();
-
-    fnStats();
   }, []);
 
-  if(error){
+  useEffect(() => {
+    if (!error && loading === false) fnStats();
+  }, [loading, error]);
+
+  if (error) {
     navigate("/dashboard");
   }
 
   let link = "";
-  if(url){
-    link = url?.custom_url ? url?.custom_url : url?.short_url;
+  if (url) {
+    link = url?.custom_url ? url?.custom_url : url.short_url;
   }
-
-  const handleCopy = ()=>{
-    setIsCopied(true);
-    navigator.clipboard.writeText(`https://trimmr.in/${url?.short_url}`);
-
-    setTimeout(() => setIsCopied(false), 2000);
-  }
-
-  const downloadImage = async () => {
-    try {
-      const response = await fetch(url?.qr_code);
-      const blob = await response.blob();
-
-      const objectUrl = URL.createObjectURL(blob);
-
-      const anchor = document.createElement("a");
-      anchor.href = objectUrl;
-      anchor.download = url?.title || "qr-code.png";
-
-      document.body.appendChild(anchor);
-      anchor.click();
-      document.body.removeChild(anchor);
-
-      URL.revokeObjectURL(objectUrl); // cleanup
-    } catch (error) {
-      console.error("Download failed:", error);
-    }
-  };
-
-  const {loading: loadingDelete, fn: fnDelete} = useFetch(deleteUrl, id);
 
   return (
     <>
       {(loading || loadingStats) && (
-        <BarLoader className="mb-4" width={"100%"} color="#36d7b7"/>
+        <BarLoader className="mb-4" width={"100%"} color="#36d7b7" />
       )}
-
       <div className="flex flex-col gap-8 sm:flex-row justify-between">
         <div className="flex flex-col items-start gap-8 rounded-lg sm:w-2/5">
-          <span className="text-6xl font-extrabold hover:underline cursor-pointer">{url?.title}</span>
-
-          <a href={`https://trimrr.in/${link}`} target="_blank" className="block text-3xl sm:text-4xl text-blue-400 font-bold hover:underline cursor-pointer">
+          <span className="text-6xl font-extrabold hover:underline cursor-pointer">
+            {url?.title}
+          </span>
+          <a
+            href={`https://trimrr.in/${link}`}
+            target="_blank"
+            className="text-3xl sm:text-4xl text-blue-400 font-bold hover:underline cursor-pointer"
+          >
             https://trimrr.in/{link}
           </a>
-
-          <a href={`${url?.original_url}`} target="_blank" className="flex items-center gap-1 text-3xl sm:text-4xl text-blue-400 font-bold hover:underline cursor-pointer">
-            <LinkIcon className="p-1 " />
-            {`${url?.original_url}`}
+          <a
+            href={url?.original_url}
+            target="_blank"
+            className="flex items-center gap-1 hover:underline cursor-pointer"
+          >
+            <LinkIcon className="p-1" />
+            {url?.original_url}
           </a>
-
-          <span className="flex items-end font-extralight text-sm">{new Date(url?.created_at).toLocaleString()}</span>
-
-           <div className="flex gap-2">
-            <div className="relative">
-              <Button variant="ghost" onClick={handleCopy}>
-                <Copy/>
-              </Button>
-              {isCopied && (
-                <p className="absolute whitespace-nowrap mt-2 bg-black text-white text-xs px-2 py-1 rounded-md shadow-md">
-                  link copied
-                </p>
-              )}
-            </div>
-
-            <Button variant="ghost" onClick={downloadImage}>
-                <Download/>
+          <span className="flex items-end font-extralight text-sm">
+            {new Date(url?.created_at).toLocaleString()}
+          </span>
+          <div className="flex gap-2">
+            <Button
+              variant="ghost"
+              onClick={() =>
+                navigator.clipboard.writeText(`https://trimrr.in/${link}`)
+              }
+            >
+              <Copy />
             </Button>
-
-            <Button variant="ghost" onClick={() => fnDelete()}>
-              {loadingDelete ? <BeatLoader size={5} color="white"/> : <Trash/>}
+            <Button variant="ghost" onClick={downloadImage}>
+              <Download />
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={() =>
+                fnDelete().then(() => {
+                  navigate("/dashboard");
+                })
+              }
+              disable={loadingDelete}
+            >
+              {loadingDelete ? (
+                <BeatLoader size={5} color="white" />
+              ) : (
+                <Trash />
+              )}
             </Button>
           </div>
+          <img
+            src={url?.qr}
+            className="w-full self-center sm:self-start ring ring-blue-500 p-1 object-contain"
+            alt="qr code"
+          />
         </div>
+
+        <Card className="sm:w-3/5">
+          <CardHeader>
+            <CardTitle className="text-4xl font-extrabold">Stats</CardTitle>
+          </CardHeader>
+          {stats && stats.length ? (
+            <CardContent className="flex flex-col gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Total Clicks</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>{stats?.length}</p>
+                </CardContent>
+              </Card>
+
+              <CardTitle>Location Data</CardTitle>
+              {/* <Location stats={stats} /> */}
+              <CardTitle>Device Info</CardTitle>
+              {/* <DeviceStats stats={stats} /> */}
+            </CardContent>
+          ) : (
+            <CardContent>
+              {loadingStats === false
+                ? "No Statistics yet"
+                : "Loading Statistics.."}
+            </CardContent>
+          )}
+        </Card>
       </div>
-
-        <div className="sm:w-3/5">
-
-        </div>
     </>
   );
 };
 
-export default Link;
+export default LinkPage;
