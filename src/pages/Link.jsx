@@ -5,6 +5,7 @@ import { deleteUrl, getUrl } from "../database/apiUrls";
 import { getClicksForUrls } from "../database/apiClicks";
 import { BarLoader } from "react-spinners";
 import { useEffect } from "react";
+import { LinkIcon } from "lucide-react";
 
 
 const Link = () => {
@@ -26,6 +27,11 @@ const Link = () => {
     navigate("/dashboard");
   }
 
+  let link = "";
+  if(url){
+    link = url?.custom_url ? url?.custom_url : url?.short_url;
+  }
+
 
   const {loading: loadingDelete, fn: fnDelete} = useFetch(deleteUrl, id);
 
@@ -35,12 +41,25 @@ const Link = () => {
         <BarLoader className="mb-4" width={"100%"} color="#36d7b7"/>
       )}
 
-      <div className="">
-        <div>
-          <span>{url?.title}</span>
+      <div className="flex flex-col gap-8 sm:flex-row justify-between">
+        <div className="flex flex-col items-start gap-8 rounded-lg sm:w-2/5">
+          <span className="text-6xl font-extrabold hover:underline cursor-pointer">{url?.title}</span>
+
+          <a href={`https://trimrr.in/${link}`} target="_blank" className="block">
+            https://trimrr.in/{link}
+          </a>
+
+          <a href={`${url?.original_url}`} target="_blank" className="block text-3xl sm:text-4xl text-blue-400 font-bold hover:underline cursor-pointer">
+            <LinkIcon className="p-1" />
+            {`${url?.original_url}`}
+          </a>
+
+          <span>{new Date(url?.created_at).toLocaleString()}</span>
         </div>
 
-        <div></div>
+        <div className="sm:w-3/5">
+
+        </div>
       </div>
     </>
   );
