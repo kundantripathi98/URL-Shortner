@@ -2,14 +2,17 @@ import { UAParser } from "ua-parser-js";
 import supabase from "./supabase";
 
 export async function getClicksForUrls(urlIds) {
-    const {data, error} = await supabase.from("clicks").select("*").in("url_id", urlIds);
+  const {data, error} = await supabase
+    .from("clicks")
+    .select("*")
+    .in("url_id", urlIds);
 
-    if(error){
-        console.log(error.message);
-        throw new Error("Unable to load Clicks");
-    }
+  if (error) {
+    console.error("Error fetching clicks:", error);
+    return null;
+  }
 
-    return data;
+  return data;
 }
 
 
@@ -46,13 +49,16 @@ export const storeClicks = async ({id, originalUrl}) => {
 };
 
 
-// export const getClicksForUrl = async ({url_id}) => {
-//     const {data, error} = await supabase.from("clicks").select("*").eq("url_id",url_id);
+export async function getClicksForUrl(url_id) {
+  const {data, error} = await supabase
+    .from("clicks")
+    .select("*")
+    .eq("url_id", url_id);
 
-//      if(error){
-//         console.log(error.message);
-//         throw new Error("Unable to load Stats");
-//     }
+  if (error) {
+    console.error(error);
+    throw new Error("Unable to load Stats");
+  }
 
-//     return data;
-// };
+  return data;
+}

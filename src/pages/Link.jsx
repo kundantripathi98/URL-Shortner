@@ -1,13 +1,18 @@
 import { useParams } from "react-router-dom";
 import { UrlState } from "../Context";
 import useFetch from "../hooks/useFetch";
+import { getUrl } from "../database/apiUrls";
+import { getClicksForUrls } from "../database/apiClicks";
 
 
 const Link = () => {
   const {id} = useParams();
   const {user} = UrlState();
 
-  const {data: url, loading, fn, error} = useFetch()
+  const {data: url, loading, fn, error} = useFetch(getUrl, id);
+
+  const {loading: loadingStats, data: stats, fn: fnStats} = useFetch(getClicksForUrls, id);
+  
   return (
     <div>
       link
