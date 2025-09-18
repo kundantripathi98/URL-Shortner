@@ -41,6 +41,26 @@ const Link = () => {
     setTimeout(() => setIsCopied(false), 2000);
   }
 
+  const downloadImage = async () => {
+    try {
+      const response = await fetch(url?.qr_code);
+      const blob = await response.blob();
+
+      const objectUrl = URL.createObjectURL(blob);
+
+      const anchor = document.createElement("a");
+      anchor.href = objectUrl;
+      anchor.download = url?.title || "qr-code.png";
+
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+
+      URL.revokeObjectURL(objectUrl); // cleanup
+    } catch (error) {
+      console.error("Download failed:", error);
+    }
+  };
 
   const {loading: loadingDelete, fn: fnDelete} = useFetch(deleteUrl, id);
 
@@ -67,9 +87,9 @@ const Link = () => {
 
            <div className="flex gap-2">
             <div className="relative">
-              <button variant="ghost" onClick={handleCopy}>
+              <Button variant="ghost" onClick={handleCopy}>
                 <Copy/>
-              </button>
+              </Button>
               {isCopied && (
                 <p className="absolute whitespace-nowrap mt-2 bg-black text-white text-xs px-2 py-1 rounded-md shadow-md">
                   link copied
@@ -77,7 +97,7 @@ const Link = () => {
               )}
             </div>
 
-            <Button variant="ghost" >
+            <Button variant="ghost" onClick={downloadImage}>
                 <Download/>
             </Button>
 
