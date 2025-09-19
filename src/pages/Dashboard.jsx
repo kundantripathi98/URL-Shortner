@@ -32,7 +32,7 @@ const Dashboard = () => {
 
   useEffect(()=>{
     if(urls?.length) fnClicks();
-    console.log(clicks);
+    // console.log(clicks);
     
   }, [urls?.length]);
 
