@@ -8,7 +8,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-export default function Location({stats = []}) {
+export default function LocationStats({stats = []}) {
   const cityCount = stats.reduce((acc, item) => {
     if (acc[item.city]) {
       acc[item.city] += 1;
