@@ -8,6 +8,8 @@ import {BarLoader, BeatLoader} from "react-spinners";
 import { getClicksForUrl } from "../database/apiClicks";
 import { deleteUrl, getUrl } from "../database/apiUrls";
 import useFetch from "../hooks/useFetch";
+import LocationStats from "../components/LocationStats";
+import DeviceStats from "../components/DeviceStats";
 
 const LinkPage = () => {
   const downloadImage = () => {
@@ -144,9 +146,9 @@ const LinkPage = () => {
               </Card>
 
               <CardTitle>Location Data</CardTitle>
-              {/* <Location stats={stats} /> */}
+              <LocationStats stats={stats} />
               <CardTitle>Device Info</CardTitle>
-              {/* <DeviceStats stats={stats} /> */}
+              <DeviceStats stats={stats} />
             </CardContent>
           ) : (
             <CardContent>

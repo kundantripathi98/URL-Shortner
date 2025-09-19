@@ -18,6 +18,8 @@ const RedirectLink = () => {
 
   useEffect(()=>{
     fnGetLongUrl();
+    console.log(data);
+    
   }, []);
 
   useEffect(()=>{
