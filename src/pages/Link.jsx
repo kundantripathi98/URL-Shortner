@@ -13,7 +13,9 @@ import useFetch from "../hooks/useFetch";
 
 const LinkPage = () => {
   const downloadImage = () => {
-    const imageUrl = url?.qr;
+    // console.log(url);
+    
+    const imageUrl = url?.qr_code;
     const fileName = url?.title;
 
     // Create an anchor element
@@ -122,7 +124,7 @@ const LinkPage = () => {
             </Button>
           </div>
           <img
-            src={url?.qr}
+            src={url?.qr_code}
             className="w-full self-center sm:self-start ring ring-blue-500 p-1 object-contain"
             alt="qr code"
           />
