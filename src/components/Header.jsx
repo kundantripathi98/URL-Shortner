@@ -24,7 +24,6 @@ const Header = () => {
     async function handleLogOut(){
       await fnLogout();
       fetchUser();
-      console.log(user);
       
       navigate("/");
     }
