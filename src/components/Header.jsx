@@ -24,6 +24,8 @@ const Header = () => {
     async function handleLogOut(){
       await fnLogout();
       fetchUser();
+      console.log(user);
+      
       navigate("/");
     }
 
@@ -41,7 +43,7 @@ const Header = () => {
                     <DropdownMenuTrigger className="rounded-full overflow-hidden cursor-pointer mr-[2.5vw]">
                         <Avatar className="w-[4.5vw] h-[4.5vw]">
                             <AvatarImage src={user?.user_metadata?.profile_pic} className="w-full h-full object-cover object-center" />
-                            <AvatarFallback>{user?.user_metadata?.name.split(" ")[0][0] + user?.user_metadata?.name.split(" ")[1][0].toUpperCase()}</AvatarFallback>
+                            {/* <AvatarFallback>{user?.user_metadata?.name?.split(" ")[0][0] + user?.user_metadata?.name.split(" ")[1][0].toUpperCase()}</AvatarFallback> */}
                         </Avatar>
                     </DropdownMenuTrigger>
 
